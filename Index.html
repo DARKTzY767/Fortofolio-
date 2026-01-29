@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Alfi Maulana | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --orange:#ff8c1a;
+  --blue:#1e90ff;
+  --bg:#05080d;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+canvas{position:fixed;inset:0;z-index:-4}
+.arena{
+  position:fixed;inset:0;z-index:-3;
+  background:
+    radial-gradient(circle at center, rgba(255,140,26,.12), transparent 60%),
+    radial-gradient(circle at top, rgba(30,144,255,.18), transparent 50%);
+}
+.court{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+}
+.court .half{
+  position:absolute;left:50%;top:0;width:2px;height:100%;
+  background:rgba(255,255,255,.15);
+  box-shadow:0 0 20px rgba(255,140,26,.6);
+  animation:pulse 4s infinite;
+}
+.court .circle{
+  position:absolute;left:50%;top:50%;
+  width:260px;height:260px;
+  border:2px solid rgba(255,255,255,.2);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 30px var(--blue), inset 0 0 20px var(--orange);
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes pulse{50%{opacity:.8}}
+
+/* ================= INTRO ================= */
+.intro{
+  position:fixed;inset:0;z-index:999;
+  background:black;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  animation:introOut 1.5s forwards;
+  animation-delay:4.5s;
+}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.intro img{
+  width:160px;
+  animation:introZoom 4s ease forwards;
+  filter:drop-shadow(0 0 40px var(--orange)) drop-shadow(0 0 60px var(--blue));
+}
+@keyframes introZoom{
+  0%{opacity:0;transform:scale(.2)}
+  40%{opacity:1;transform:scale(1.2)}
+  70%{transform:scale(1)}
+}
+.intro p{
+  margin-top:20px;
+  letter-spacing:5px;
+  font-family:'Poppins';
+  color:var(--orange);
+}
+
+/* ================= MAIN ================= */
+.main{opacity:0;animation:show 1s forwards;animation-delay:5s}
+@keyframes show{to{opacity:1}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;
+  padding:18px 10%;
+  display:flex;justify-content:space-between;
+  backdrop-filter:blur(8px);
+  z-index:10;
+}
+nav strong{font-family:'Poppins';letter-spacing:2px}
+nav a{color:#fff;text-decoration:none;margin-left:24px}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:0 12%;
+}
+.hero img{
+  width:140px;margin-bottom:30px;
+  animation:pulseLogo 3s infinite;
+  filter:drop-shadow(0 0 30px var(--orange)) drop-shadow(0 0 45px var(--blue));
+}
+@keyframes pulseLogo{50%{transform:scale(1.1)}}
+
+/* GLITCH TEXT */
+.glitch{
+  font-family:'Poppins';font-size:56px;font-weight:800;
+  position:relative;
+  background:linear-gradient(90deg,var(--orange),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;left:0;width:100%;
+}
+.glitch::before{
+  color:var(--blue);
+  clip-path:inset(0 0 60% 0);
+  animation:glitch1 2s infinite;
+}
+.glitch::after{
+  color:var(--orange);
+  clip-path:inset(60% 0 0 0);
+  animation:glitch2 1.5s infinite;
+}
+@keyframes glitch1{20%{transform:translate(-2px,-2px)}}
+@keyframes glitch2{20%{transform:translate(2px,2px)}}
+
+.hero p{
+  margin-top:18px;
+  max-width:650px;
+  font-size:18px;
+  line-height:1.8;
+  color:#d0d0d0;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:36px;
+  padding:16px 44px;
+  border-radius:50px;
+  background:linear-gradient(135deg,var(--orange),var(--blue));
+  color:#000;
+  font-family:'Poppins';font-weight:700;
+  text-decoration:none;
+  box-shadow:0 0 30px var(--orange),0 0 40px var(--blue);
+}
+
+/* SECTION */
+section{padding:110px 12%}
+h2{
+  text-align:center;
+  font-family:'Poppins';
+  font-size:38px;
+  margin-bottom:50px;
+  color:var(--orange);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:24px;
+}
+.card{
+  background:rgba(255,255,255,.06);
+  padding:30px;border-radius:18px;
+  text-align:center;
+  font-weight:600;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 35px var(--blue)}
+
+footer{text-align:center;padding:40px;color:#888}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="arena"></div>
+<div class="court">
+  <span class="half"></span>
+  <span class="circle"></span>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <img src="https://image2url.com/r2/default/images/1769646047000-4deaf550-25f7-41fe-b50f-a4e458d537c0.webp">
+  <p>ENTER THE ARENA</p>
+</div>
+
+<div class="main">
+
+<nav>
+  <strong>ALFI</strong>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="https://image2url.com/r2/default/images/1769646047000-4deaf550-25f7-41fe-b50f-a4e458d537c0.webp">
+  <h1 class="glitch" data-text="Muhammad Alfi Maulana">Muhammad Alfi Maulana</h1>
+  <p>Pengembang web dengan mentalitas atlet basket—disiplin, fokus, dan kompetitif.
+Menggabungkan logika pemrograman dan kreativitas untuk membangun solusi digital yang modern dan efektif.</p>
+  <a href="#projects" class="btn">Explore Portfolio</a>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p style="text-align:center;max-width:760px;margin:auto;color:#ccc;line-height:1.9">
+    Saya adalah seseorang yang menyukai tantangan, baik di lapangan basket maupun di dunia teknologi. Disiplin, konsistensi, dan rasa ingin terus belajar menjadi prinsip utama saya dalam mengembangkan kemampuan dan menghasilkan karya digital yang berkualitas.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">HTML & CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">Python</div>
+    <div class="card">FastAPI</div>
+    <div class="card">MongoDB</div>
+    <div class="card">Git</div>
+    <div class="card">React</div>
+    <div class="card">Node.js</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">Portfolio Website</div>
+    <div class="card">Backend API</div>
+    <div class="card">Landing Page</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Muhammad Alfi Maulana
+</footer>
+
+</div>
+
+<script>
+const c=document.getElementById("matrix"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+const l="01ABCDEFGHIJKLMNOPQRSTUVWXYZ",f=16;
+const d=Array(Math.floor(c.width/f)).fill(1);
+setInterval(()=>{
+  x.fillStyle="rgba(0,0,0,.08)";
+  x.fillRect(0,0,c.width,c.height);
+  x.fillStyle="#0f0";x.font=f+"px monospace";
+  d.forEach((y,i)=>{
+    const t=l[Math.floor(Math.random()*l.length)];
+    x.fillText(t,i*f,y*f);
+    if(y*f>c.height&&Math.random()>0.975)d[i]=0;
+    d[i]++;
+  });
+},33);
+onresize=()=>{c.width=innerWidth;c.height=innerHeight}
+</script>
+
+</body>
+</html>
